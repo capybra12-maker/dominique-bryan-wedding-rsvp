@@ -18,6 +18,6 @@ npm start
 
 ## GitHub Pages Hosting
 
-The `public/` folder is automatically deployed to GitHub Pages via `.github/workflows/pages.yml`.
+The `public/` folder is published to the `gh-pages` branch and served live via GitHub Pages.
 
 > **Note:** GitHub Pages serves static files only. When viewed on GitHub Pages without a backend server, RSVPs are stored in the visitor's browser (`localStorage`) for previewing. To collect and share RSVPs across all guests and devices, deploy `server.js` to a Node.js host (such as Render, Railway, or Fly.io).
