@@ -188,7 +188,7 @@ a {
     radial-gradient(ellipse at 82% 28%, rgba(210, 177, 133, 0.16) 0%, transparent 48%),
     radial-gradient(ellipse at 50% 95%, rgba(16, 92, 65, 0.48) 0%, transparent 55%),
     linear-gradient(145deg, #021810 0%, #063826 42%, #042519 74%, #094a33 100%);
-  padding-bottom: 5.5rem;
+  padding-bottom: 3.6rem;
 }
 
 .hero::before {
