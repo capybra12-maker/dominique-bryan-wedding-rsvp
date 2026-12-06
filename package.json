@@ -1,0 +1,9 @@
+{
+  "name": "dominique-bryan-wedding-rsvp",
+  "version": "1.0.0",
+  "description": "Wedding RSVP and Host Portal for Dominique & Bryan (September 18, 2027)",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

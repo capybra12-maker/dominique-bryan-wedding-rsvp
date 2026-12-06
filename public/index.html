@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dominique &amp; Bryan — Wedding RSVP</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-shimmer"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+  </div>
+
+  <header class="hero">
+    <div class="hero-particles" aria-hidden="true">
+      <span class="hero-particle" style="width:8px;height:8px;left:12%;bottom:15%;--dur:11s;--delay:0s;"></span>
+      <span class="hero-particle" style="width:12px;height:12px;left:24%;bottom:8%;--dur:14s;--delay:2s;"></span>
+      <span class="hero-particle" style="width:6px;height:6px;left:38%;bottom:22%;--dur:10s;--delay:1s;"></span>
+      <span class="hero-particle" style="width:10px;height:10px;left:56%;bottom:12%;--dur:13s;--delay:3s;"></span>
+      <span class="hero-particle" style="width:14px;height:14px;left:72%;bottom:18%;--dur:15s;--delay:0.5s;"></span>
+      <span class="hero-particle" style="width:7px;height:7px;left:86%;bottom:10%;--dur:12s;--delay:2.5s;"></span>
+    </div>
+
+    <nav class="topbar" aria-label="Primary navigation">
+      <a href="./" class="brand-mark">
+        <span class="brand-crest">D&amp;B</span>
+        <span>Dominique &amp; Bryan</span>
+      </a>
+      <div class="nav-links">
+        <a href="#details">Details</a>
+        <a href="#rsvp">RSVP</a>
+        <a href="./host.html" class="nav-portal-btn">Host Portal</a>
+      </div>
+    </nav>
+
+    <div class="hero-content">
+      <span class="eyebrow">You Are Cordially Invited</span>
+      <h1 class="hero-title">Dominique <span class="amp">&amp;</span> Bryan</h1>
+      <p class="hero-subtitle">
+        Join us for an intimate evening of dinner, vows, and celebration as we begin our forever together.
+      </p>
+
+      <div class="hero-meta-pill" role="group" aria-label="Wedding date, time, and venue">
+        <span>September 18, 2027</span>
+        <span class="hero-meta-dot" aria-hidden="true"></span>
+        <span>5:00 PM – 8:00 PM</span>
+        <span class="hero-meta-dot" aria-hidden="true"></span>
+        <span>Lola Café at S Maison</span>
+      </div>
+
+      <div class="countdown" id="countdown" aria-label="Countdown to the wedding">
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-days">--</span>
+          <span class="countdown-label">Days</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-hours">--</span>
+          <span class="countdown-label">Hours</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-mins">--</span>
+          <span class="countdown-label">Minutes</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-secs">--</span>
+          <span class="countdown-label">Seconds</span>
+        </div>
+      </div>
+
+      <div class="hero-cta-wrap">
+        <a href="#rsvp" class="btn btn-champagne">Kindly Reply (RSVP)</a>
+        <button type="button" id="hero-calendar-btn" class="btn btn-outline-light">Save the Date (.ics)</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="details" class="details-section">
+      <div class="container">
+        <div class="details-grid">
+          <article class="card card-champagne details-card">
+            <div>
+              <span class="section-kicker">Celebration Details</span>
+              <h2 class="section-heading">When &amp; Where</h2>
+            </div>
+
+            <div class="detail-list">
+              <div class="detail-item">
+                <div class="detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2"></rect>
+                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                    <line x1="3" y1="10" x2="21" y2="10"></line>
+                  </svg>
+                </div>
+                <div>
+                  <div class="detail-label">Date &amp; Time</div>
+                  <div class="detail-value">Saturday, September 18, 2027</div>
+                  <div class="detail-sub">5:00 PM – 8:00 PM</div>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                </div>
+                <div>
+                  <div class="detail-label">Venue</div>
+                  <div class="detail-value">Lola Café at S Maison</div>
+                  <div class="detail-sub">
+                    S Maison, Marina Way, Mall of Asia Complex, Pasay &middot;
+                    <a href="https://www.google.com/maps/search/?api=1&query=Lola+Cafe+S+Maison" target="_blank" rel="noopener noreferrer">View Map</a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="detail-item">
+                <div class="detail-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                  </svg>
+                </div>
+                <div>
+                  <div class="detail-label">Seating Policy</div>
+                  <div class="detail-value">No Seat Limit &mdash; Open Guest Count</div>
+                  <div class="detail-sub">Family, partners, and loved ones are warmly welcome. Enter your full party size below.</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="rsvp" class="rsvp-section">
+      <div class="container">
+        <div class="rsvp-shell">
+          <div id="rsvp-form-container">
+            <div class="rsvp-header">
+              <span class="section-kicker">Kindly Respond</span>
+              <h2 class="section-heading">Will You Join Us?</h2>
+              <p>Let Dominique &amp; Bryan know if you can celebrate with us on September 18, 2027.</p>
+              <div class="no-limit-banner">No Seat Limit &bull; All Party Sizes Welcome</div>
+            </div>
+
+            <form id="rsvp-form" novalidate>
+              <div id="form-error" class="alert alert-error hidden" role="alert" style="margin-bottom: 1.1rem;"></div>
+
+              <div class="form-grid">
+                <div class="field field-full">
+                  <label>Will you attend? <span class="req">*</span></label>
+                  <div class="attendance-choices">
+                    <label class="choice-card">
+                      <input type="radio" name="attendance" value="attending" checked />
+                      <span class="choice-body">
+                        <span class="choice-title">Joyfully Attending</span>
+                        <span class="choice-desc">Yes, I am excited to join the celebration</span>
+                      </span>
+                    </label>
+                    <label class="choice-card">
+                      <input type="radio" name="attendance" value="declining" />
+                      <span class="choice-body">
+                        <span class="choice-title">Regretfully Declining</span>
+                        <span class="choice-desc">Unable to attend, sending love from afar</span>
+                      </span>
+                    </label>
+                  </div>
+                </div>
+
+                <div class="field field-full">
+                  <label for="fullName">Full Name <span class="req">*</span></label>
+                  <input id="fullName" name="fullName" type="text" class="input" placeholder="e.g. Maria Clara Santos" required />
+                </div>
+
+                <div class="field">
+                  <label for="email">Email Address</label>
+                  <input id="email" name="email" type="email" class="input" placeholder="you@example.com" />
+                </div>
+
+                <div class="field">
+                  <label for="phone">Mobile Number</label>
+                  <input id="phone" name="phone" type="tel" class="input" placeholder="+63 9XX XXX XXXX" />
+                </div>
+
+                <div id="attending-fields" class="field field-full">
+                  <div class="party-box">
+                    <div class="stepper-row">
+                      <div>
+                        <label for="partySize" style="display:block; font-weight:700; color: var(--emerald-900);">
+                          Total Guests in Your Party (Including You)
+                        </label>
+                        <small style="color: var(--ink-muted);">No seat limit &mdash; enter any number of guests joining you.</small>
+                      </div>
+                      <div class="stepper-controls">
+                        <button type="button" class="stepper-btn" id="qty-minus" aria-label="Decrease guests">&minus;</button>
+                        <input id="partySize" name="partySize" type="number" min="1" step="1" value="1" class="input stepper-input" />
+                        <button type="button" class="stepper-btn" id="qty-plus" aria-label="Increase guests">+</button>
+                      </div>
+                    </div>
+
+                    <div id="companions-wrapper" class="hidden">
+                      <label style="display:block; margin-bottom:0.45rem; font-size:0.84rem; font-weight:600; color: var(--emerald-900);">
+                        Additional Guest Names (Optional)
+                      </label>
+                      <div id="companions-list" class="companions-grid"></div>
+                    </div>
+
+                    <div class="field">
+                      <label for="dietaryNotes">Dietary Notes or Allergies (Optional)</label>
+                      <input id="dietaryNotes" name="dietaryNotes" type="text" class="input" placeholder="e.g. Vegetarian, nut allergy, halal, none" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field field-full">
+                  <label for="message">Message for Dominique &amp; Bryan (Optional)</label>
+                  <textarea id="message" name="message" class="textarea" placeholder="Share your wishes, song requests, or a quick note for the couple..."></textarea>
+                </div>
+
+                <div class="field field-full" style="margin-top: 0.4rem;">
+                  <button type="submit" id="submit-btn" class="btn btn-emerald" style="width: 100%; padding: 1rem;">
+                    Send Wedding RSVP
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <div id="rsvp-confirmation" class="confirmation-view hidden">
+            <div class="confirm-icon" aria-hidden="true">&#10003;</div>
+            <span class="section-kicker">RSVP Received</span>
+            <h2 class="section-heading" id="confirm-heading">Thank You!</h2>
+            <p id="confirm-sub" style="color: var(--ink-muted); margin-top: 0.4rem;"></p>
+
+            <div class="confirm-summary" id="confirm-summary"></div>
+
+            <div class="confirm-actions">
+              <button type="button" id="confirm-calendar-btn" class="btn btn-emerald">Add to Calendar (.ics)</button>
+              <button type="button" id="submit-another-btn" class="btn btn-outline-emerald">Submit Another RSVP</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p style="margin: 0;">
+      Dominique &amp; Bryan &bull; September 18, 2027 &bull; 5:00 PM &ndash; 8:00 PM &bull; Lola Café at S Maison
+    </p>
+    <p style="margin: 0.45rem 0 0;">
+      Are you the couple or wedding coordinator? <a href="./host.html">Open Host Portal</a>
+    </p>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
