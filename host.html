@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Host Portal — Dominique &amp; Bryan Wedding</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-shimmer"></div>
+    <div class="ambient-orb ambient-orb-1"></div>
+    <div class="ambient-orb ambient-orb-2"></div>
+    <div class="ambient-orb ambient-orb-3"></div>
+  </div>
+
+  <header class="portal-header">
+    <nav class="topbar" aria-label="Portal navigation">
+      <a href="./" class="brand-mark">
+        <span class="brand-crest">D&amp;B</span>
+        <span>Dominique &amp; Bryan</span>
+      </a>
+      <div class="nav-links">
+        <a href="./">Guest Invitation</a>
+        <button type="button" id="logout-btn" class="nav-portal-btn hidden" style="cursor:pointer;">Lock Portal</button>
+      </div>
+    </nav>
+
+    <div class="portal-hero-row">
+      <div>
+        <span class="eyebrow">Couple &amp; Coordinator View</span>
+        <h1>Wedding Host Portal</h1>
+        <p style="margin:0.35rem 0 0; color: rgba(246, 236, 220, 0.85); font-size:0.95rem;">
+          September 18, 2027 &bull; 5:00 PM – 8:00 PM &bull; Lola Café at S Maison &bull; No Seat Limit
+        </p>
+      </div>
+      <div id="header-actions" class="hidden" style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+        <button type="button" id="toggle-add-btn" class="btn btn-champagne">+ Add Guest Entry</button>
+        <button type="button" id="export-csv-btn" class="btn btn-outline-light">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="portal-main">
+    <!-- Passcode Login -->
+    <section id="login-view" class="card card-champagne auth-card">
+      <span class="section-kicker">Protected Access</span>
+      <h2>Host Sign In</h2>
+      <p class="auth-hint">
+        Enter your host passcode to view who is willing to join or unable to attend.<br />
+        Default passcode: <strong>DB2027</strong>
+      </p>
+
+      <div id="login-error" class="alert alert-error hidden" role="alert" style="margin-bottom: 1rem;"></div>
+
+      <form id="login-form" style="display:grid; gap:0.9rem; text-align:left;">
+        <div class="field">
+          <label for="passcode">Host Passcode</label>
+          <input id="passcode" type="password" class="input" placeholder="Enter passcode (e.g. DB2027)" required autocomplete="current-password" />
+        </div>
+        <button type="submit" class="btn btn-emerald" style="width:100%;">Unlock Host Portal</button>
+      </form>
+    </section>
+
+    <!-- Authenticated Dashboard -->
+    <section id="dashboard-view" class="hidden">
+      <div class="kpi-grid">
+        <div class="kpi-card kpi-emerald">
+          <div class="kpi-label">Total Attending Guests</div>
+          <div class="kpi-value" id="kpi-total-guests">0</div>
+          <div class="kpi-sub">No seat limit (Unlimited)</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Willing to Join</div>
+          <div class="kpi-value" id="kpi-attending">0</div>
+          <div class="kpi-sub">Confirmed RSVP parties</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Unable to Attend</div>
+          <div class="kpi-value" id="kpi-declining">0</div>
+          <div class="kpi-sub">Regretfully declined</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Total Responses</div>
+          <div class="kpi-value" id="kpi-total">0</div>
+          <div class="kpi-sub"><span id="kpi-dietary">0</span> with dietary notes</div>
+        </div>
+      </div>
+
+      <!-- Inline Add Guest Form (hidden by default) -->
+      <div id="add-guest-panel" class="card card-champagne hidden" style="padding: 1.5rem; margin-bottom: 1.25rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+          <div>
+            <span class="section-kicker">Manual Entry</span>
+            <h3 style="margin:0; font-size:1.55rem; color:var(--emerald-900);">Add a Guest RSVP</h3>
+          </div>
+          <button type="button" id="close-add-btn" class="btn btn-outline-emerald btn-xs">Close</button>
+        </div>
+        <div id="add-error" class="alert alert-error hidden" style="margin-bottom:1rem;"></div>
+        <form id="add-guest-form" class="form-grid">
+          <div class="field">
+            <label for="add-name">Full Name *</label>
+            <input id="add-name" type="text" class="input" required placeholder="Guest full name" />
+          </div>
+          <div class="field">
+            <label for="add-status">Status *</label>
+            <select id="add-status" class="select">
+              <option value="attending">Willing to Join (Attending)</option>
+              <option value="declining">Unable to Attend (Declining)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="add-party">Party Size</label>
+            <input id="add-party" type="number" min="1" step="1" value="1" class="input" />
+          </div>
+          <div class="field">
+            <label for="add-phone">Phone / Email</label>
+            <input id="add-phone" type="text" class="input" placeholder="Optional contact info" />
+          </div>
+          <div class="field">
+            <label for="add-companions">Companion Names (comma-separated)</label>
+            <input id="add-companions" type="text" class="input" placeholder="Optional additional guests" />
+          </div>
+          <div class="field">
+            <label for="add-dietary">Dietary Notes</label>
+            <input id="add-dietary" type="text" class="input" placeholder="Optional allergies/preferences" />
+          </div>
+          <div class="field field-full">
+            <label for="add-message">Notes / Message</label>
+            <input id="add-message" type="text" class="input" placeholder="Optional note" />
+          </div>
+          <div class="field field-full">
+            <button type="submit" class="btn btn-emerald">Save Guest Entry</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card toolbar-card">
+        <div class="filter-tabs" role="tablist" aria-label="Filter guests by attendance">
+          <button type="button" class="tab-btn active" data-filter="all">All (<span id="count-all">0</span>)</button>
+          <button type="button" class="tab-btn" data-filter="attending">Willing to Join (<span id="count-attending">0</span>)</button>
+          <button type="button" class="tab-btn" data-filter="declining">Not Attending (<span id="count-declining">0</span>)</button>
+        </div>
+
+        <div class="toolbar-actions">
+          <input type="search" id="search-input" class="input search-input" placeholder="Search name, notes, contact..." />
+          <button type="button" id="refresh-btn" class="btn btn-outline-emerald">Refresh</button>
+        </div>
+      </div>
+
+      <div id="portal-alert" class="alert hidden" style="margin-bottom: 1rem;"></div>
+
+      <div class="card table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>Guest &amp; Companions</th>
+                <th>Status</th>
+                <th>Seats</th>
+                <th>Contact</th>
+                <th>Dietary &amp; Message</th>
+                <th>Submitted</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="rsvp-tbody"></tbody>
+          </table>
+        </div>
+        <div id="empty-state" class="empty-state hidden">
+          No matching RSVP responses yet. Share the <a href="./">guest invitation page</a> to start collecting replies!
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="./host.js"></script>
+</body>
+</html>
